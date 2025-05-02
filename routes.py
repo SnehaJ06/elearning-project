@@ -426,7 +426,9 @@ def submit_assignment(assignment_id):
         flash('Your assignment has been submitted!', 'success')
         return redirect(url_for('view_assignment', assignment_id=assignment.id))
     
-    return render_template('assignments/submit.html', form=form, assignment=assignment, course=course)
+    # Pass the current datetime to the template
+    now = datetime.utcnow()
+    return render_template('assignments/submit.html', form=form, assignment=assignment, course=course, now=now)
 
 @app.route('/submissions/<int:submission_id>/grade', methods=['GET', 'POST'])
 @login_required
