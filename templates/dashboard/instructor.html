@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}Instructor Dashboard - EduLearn Platform{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 data-aos="fade-right">Instructor Dashboard</h1>
+                <p data-aos="fade-right" data-aos-delay="100">Manage your courses and track student progress.</p>
+            </div>
+            <div class="col-md-4 text-md-end" data-aos="fade-left">
+                <a href="{{ url_for('create_course') }}" class="btn btn-primary">Create New Course</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-4">
+    <!-- Statistics Summary -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3" data-aos="fade-up">
+            <div class="dashboard-card">
+                <div class="dashboard-stats" data-target="{{ courses|length }}">0</div>
+                <div class="dashboard-stats-label">Total Courses</div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="dashboard-card">
+                {% set total_students = 0 %}
+                {% for course in courses %}
+                    {% set total_students = total_students + course.enrollments.count() %}
+                {% endfor %}
+                <div class="dashboard-stats" data-target="{{ total_students }}">0</div>
+                <div class="dashboard-stats-label">Total Students</div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="dashboard-card">
+                <div class="dashboard-stats" data-target="{{ needs_grading|length }}">0</div>
+                <div class="dashboard-stats-label">Pending Assignments</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Course Management -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 data-aos="fade-right">My Courses</h2>
+                <div class="input-group" style="max-width: 300px;" data-aos="fade-left">
+                    <input type="text" class="form-control" id="course-search" placeholder="Search my courses...">
+                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                </div>
+            </div>
+            
+            {% if courses %}
+                <div class="row animated-list">
+                    {% for course in courses %}
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card course-card h-100">
+                                {% if course.image_url %}
+                                    <img src="{{ course.image_url }}" class="card-img-top" alt="{{ course.title }}">
+                                {% else %}
+                                    <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" focusable="false" role="img">
+                                        <rect width="100%" height="100%" fill="#6a3093"></rect>
+                                        <text x="50%" y="50%" fill="#fff" text-anchor="middle" dy=".3em" font-size="24">{{ course.title[:1] }}</text>
+                                    </svg>
+                                {% endif %}
+                                <div class="card-body">
+                                    <h3 class="card-title h5">{{ course.title }}</h3>
+                                    <p class="card-text small">{{ course.description[:100] }}{% if course.description|length > 100 %}...{% endif %}</p>
+                                    <div class="d-flex justify-content-between text-muted small">
+                                        <span><i class="fas fa-users me-1"></i> {{ course.enrollments.count() }} students</span>
+                                        <span><i class="fas fa-book me-1"></i> {{ course.modules.count() }} modules</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-white">
+                                    <div class="btn-group w-100">
+                                        <a href="{{ url_for('view_course', course_id=course.id) }}" class="btn btn-outline-primary btn-sm">View</a>
+                                        <a href="{{ url_for('edit_course', course_id=course.id) }}" class="btn btn-outline-primary btn-sm">Edit</a>
+                                        <a href="{{ url_for('create_assignment', course_id=course.id) }}" class="btn btn-outline-primary btn-sm">Add Assignment</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-5" data-aos="fade-up">
+                    <i class="fas fa-chalkboard-teacher fa-5x text-muted mb-4"></i>
+                    <h3>You haven't created any courses yet</h3>
+                    <p>Start by creating your first course and share your knowledge with students.</p>
+                    <a href="{{ url_for('create_course') }}" class="btn btn-primary mt-3">Create First Course</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Assignments Needing Grading -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="mb-4" data-aos="fade-right">Assignments Needing Grading</h2>
+            
+            {% if needs_grading %}
+                <div class="table-responsive" data-aos="fade-up">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Assignment</th>
+                                <th>Course</th>
+                                <th>Student</th>
+                                <th>Submitted</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="animated-list">
+                            {% for submission in needs_grading %}
+                                <tr>
+                                    <td>{{ submission.assignment.title }}</td>
+                                    <td>{{ submission.assignment.course.title }}</td>
+                                    <td>{{ submission.student.get_full_name() }}</td>
+                                    <td>{{ submission.submitted_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                    <td>
+                                        <a href="{{ url_for('grade_submission', submission_id=submission.id) }}" class="btn btn-sm btn-primary">Grade</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-4" data-aos="fade-up">
+                    <i class="fas fa-check-circle fa-4x text-success mb-3"></i>
+                    <h4>No assignments waiting to be graded</h4>
+                    <p>You're all caught up!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Student Analytics (Placeholder) -->
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4" data-aos="fade-right">Student Analytics</h2>
+            
+            <div class="card" data-aos="fade-up">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <canvas id="dashboard-chart" height="300"></canvas>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="mt-4 mt-lg-0">
+                                <h5>Top Courses by Enrollment</h5>
+                                <ul class="list-group list-group-flush animated-list">
+                                    {% for course in courses|sort(attribute='enrollments.count()', reverse=True)[:3] %}
+                                        <li class="list-group-item">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>{{ course.title }}</div>
+                                                <span class="badge bg-primary rounded-pill">{{ course.enrollments.count() }}</span>
+                                            </div>
+                                        </li>
+                                    {% else %}
+                                        <li class="list-group-item">No enrollment data available</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p class="text-muted">Analytics data represents current student engagement across your courses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const dashboardChart = document.getElementById('dashboard-chart');
+        if (dashboardChart) {
+            const ctx = dashboardChart.getContext('2d');
+            const chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        {% for course in courses[:5] %}
+                            '{{ course.title[:15] }}{% if course.title|length > 15 %}...{% endif %}',
+                        {% endfor %}
+                    ],
+                    datasets: [{
+                        label: 'Student Enrollments',
+                        data: [
+                            {% for course in courses[:5] %}
+                                {{ course.enrollments.count() }},
+                            {% endfor %}
+                        ],
+                        backgroundColor: '#6a3093',
+                        borderColor: '#6a3093',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

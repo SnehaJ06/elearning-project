@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Error {{ error_code }} - EduLearn Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6 text-center" data-aos="fade-up">
+            <svg width="200" height="200" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-4">
+                <circle cx="12" cy="12" r="11" stroke="#6a3093" stroke-width="2"/>
+                <path d="M12 7V13" stroke="#6a3093" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="16" r="1" fill="#6a3093"/>
+            </svg>
+            
+            <h1 class="display-1 fw-bold text-primary">{{ error_code }}</h1>
+            <h2 class="mb-4">{{ error_message }}</h2>
+            
+            <p class="lead mb-5">
+                {% if error_code == 404 %}
+                    The page you're looking for doesn't seem to exist. Check the URL or go back to the homepage.
+                {% elif error_code == 500 %}
+                    We're experiencing some technical issues. Please try again later or contact support if the problem persists.
+                {% else %}
+                    Something went wrong. Please try again or contact support if the problem persists.
+                {% endif %}
+            </p>
+            
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{{ url_for('index') }}" class="btn btn-primary">
+                    <i class="fas fa-home me-2"></i> Back to Home
+                </a>
+                <a href="javascript:history.back()" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left me-2"></i> Go Back
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Create Assignment - {{ course.title }} - EduLearn Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow" data-aos="fade-up">
+                <div class="card-body p-5">
+                    <h1 class="h2 mb-4 text-center">Create Assignment</h1>
+                    <p class="text-center text-muted mb-4">Course: {{ course.title }}</p>
+                    
+                    <form method="POST" action="{{ url_for('create_assignment', course_id=course.id) }}">
+                        {{ form.hidden_tag() }}
+                        {{ form.course_id }}
+                        
+                        <div class="mb-3">
+                            {{ form.title.label(class="form-label") }}
+                            {% if form.title.errors %}
+                                {{ form.title(class="form-control is-invalid") }}
+                                <div class="invalid-feedback">
+                                    {% for error in form.title.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.title(class="form-control", placeholder="Enter assignment title") }}
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.description.label(class="form-label") }}
+                            {% if form.description.errors %}
+                                {{ form.description(class="form-control rich-text-editor is-invalid", rows=8) }}
+                                <div class="invalid-feedback">
+                                    {% for error in form.description.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.description(class="form-control rich-text-editor", rows=8, placeholder="Provide detailed instructions for this assignment") }}
+                            {% endif %}
+                            <div class="form-text">
+                                Provide clear instructions for students. Include any requirements, expectations, and submission guidelines.
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.due_date.label(class="form-label") }}
+                                {% if form.due_date.errors %}
+                                    {{ form.due_date(class="form-control is-invalid") }}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.due_date.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% else %}
+                                    {{ form.due_date(class="form-control", placeholder="YYYY-MM-DD HH:MM") }}
+                                {% endif %}
+                                <div class="form-text">
+                                    Format: YYYY-MM-DD HH:MM. Leave blank for no deadline.
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                {{ form.points.label(class="form-label") }}
+                                {% if form.points.errors %}
+                                    {{ form.points(class="form-control is-invalid") }}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.points.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% else %}
+                                    {{ form.points(class="form-control", placeholder="Maximum points for this assignment") }}
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            {{ form.submit(class="btn btn-primary btn-lg") }}
+                            <a href="{{ url_for('view_course', course_id=course.id) }}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4" data-aos="fade-up" data-aos-delay="100">
+                <p class="text-muted">Assignments help students apply what they've learned and demonstrate their understanding of the course material.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

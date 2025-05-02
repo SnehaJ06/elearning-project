@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Assignment - {{ assignment.title }} - EduLearn Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <nav aria-label="breadcrumb" class="mb-4" data-aos="fade-right">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('view_course', course_id=course.id) }}">{{ course.title }}</a></li>
+                    <li class="breadcrumb-item"><a href="{{ url_for('view_assignment', assignment_id=assignment.id) }}">{{ assignment.title }}</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Submit</li>
+                </ol>
+            </nav>
+            
+            <div class="card shadow" data-aos="fade-up">
+                <div class="card-body p-5">
+                    <h1 class="h2 mb-2">Submit Assignment</h1>
+                    <h2 class="h5 text-muted mb-4">{{ assignment.title }}</h2>
+                    
+                    <div class="alert alert-info mb-4">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <i class="fas fa-info-circle fa-2x"></i>
+                            </div>
+                            <div>
+                                <h4 class="h6">Assignment Information</h4>
+                                <p class="mb-1"><strong>Course:</strong> {{ course.title }}</p>
+                                <p class="mb-1"><strong>Points:</strong> {{ assignment.points }}</p>
+                                {% if assignment.due_date %}
+                                    <p class="mb-0 due-date" data-date="{{ assignment.due_date }}">
+                                        <strong>Due:</strong> {{ assignment.due_date.strftime('%Y-%m-%d %H:%M') }}
+                                    </p>
+                                {% else %}
+                                    <p class="mb-0"><strong>Due:</strong> No deadline</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h3 class="h5">Assignment Instructions</h3>
+                        <div class="p-3 bg-light rounded">
+                            {{ assignment.description }}
+                        </div>
+                    </div>
+                    
+                    <form method="POST" action="{{ url_for('submit_assignment', assignment_id=assignment.id) }}">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-4">
+                            {{ form.content.label(class="form-label") }}
+                            {% if form.content.errors %}
+                                {{ form.content(class="form-control rich-text-editor is-invalid", rows=10) }}
+                                <div class="invalid-feedback">
+                                    {% for error in form.content.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.content(class="form-control rich-text-editor", rows=10, placeholder="Type your answer here...") }}
+                            {% endif %}
+                            <div class="form-text">
+                                Your submission will be saved and cannot be edited after submission.
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            {{ form.submit(class="btn btn-primary btn-lg") }}
+                            <a href="{{ url_for('view_assignment', assignment_id=assignment.id) }}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            {% if assignment.due_date and assignment.due_date < now %}
+                <div class="alert alert-warning mt-4" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-exclamation-triangle me-2"></i> This assignment is past its due date. Your submission will be marked as late.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

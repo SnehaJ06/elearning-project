@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}EduLearn Platform - Transform Your Learning Journey{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <h1>Transform Your Learning Journey</h1>
+                <p>Access quality education from anywhere in the world. Learn at your own pace with our interactive courses taught by expert instructors.</p>
+                <div class="d-flex">
+                    <a href="{{ url_for('courses') }}" class="btn btn-light me-3">Browse Courses</a>
+                    {% if not current_user.is_authenticated %}
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-light">Join Now</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block" data-aos="fade-left">
+                <div class="text-center">
+                    <svg width="500" height="300" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Stylistic education illustration -->
+                        <circle cx="250" cy="150" r="100" fill="#ffffff" opacity="0.2"/>
+                        <path d="M170,170 C170,150 200,130 250,130 C300,130 330,150 330,170 L330,190 C330,210 300,230 250,230 C200,230 170,210 170,190 Z" fill="#ffffff" opacity="0.4"/>
+                        <path d="M250,90 L350,140 L250,190 L150,140 Z" fill="#ffffff" opacity="0.6"/>
+                        <circle cx="250" cy="120" r="20" fill="#ffffff" opacity="0.8"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 data-aos="fade-up">Why Choose EduLearn?</h2>
+                <p data-aos="fade-up" data-aos-delay="100">Our platform offers a unique learning experience designed to help you succeed.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-laptop-code fa-3x text-primary"></i>
+                        </div>
+                        <h3 class="card-title h5">Interactive Learning</h3>
+                        <p class="card-text">Engage with dynamic course content, quizzes, and assignments that make learning enjoyable.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-user-graduate fa-3x text-primary"></i>
+                        </div>
+                        <h3 class="card-title h5">Expert Instructors</h3>
+                        <p class="card-text">Learn from industry professionals who bring real-world experience to every course.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-chart-line fa-3x text-primary"></i>
+                        </div>
+                        <h3 class="card-title h5">Progress Tracking</h3>
+                        <p class="card-text">Monitor your learning journey with detailed progress reports and achievement badges.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Courses -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-8" data-aos="fade-right">
+                <h2>Featured Courses</h2>
+                <p>Explore our most popular courses across various categories.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end" data-aos="fade-left">
+                <a href="{{ url_for('courses') }}" class="btn btn-primary">View All Courses</a>
+            </div>
+        </div>
+        <div class="row">
+            {% if featured_courses %}
+                {% for course in featured_courses %}
+                    <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+                        <div class="card course-card h-100">
+                            {% if course.image_url %}
+                                <img src="{{ course.image_url }}" class="card-img-top" alt="{{ course.title }}">
+                            {% else %}
+                                <!-- Placeholder SVG if no image -->
+                                <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" focusable="false" role="img">
+                                    <rect width="100%" height="100%" fill="#6a3093"></rect>
+                                    <text x="50%" y="50%" fill="#fff" text-anchor="middle" dy=".3em" font-size="24">{{ course.title[:1] }}</text>
+                                </svg>
+                            {% endif %}
+                            <div class="card-body">
+                                <h3 class="card-title h5">{{ course.title }}</h3>
+                                <p class="card-text">{{ course.description[:100] }}{% if course.description|length > 100 %}...{% endif %}</p>
+                            </div>
+                            <div class="card-footer d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Instructor: {{ course.instructor.get_full_name() }}</small>
+                                <a href="{{ url_for('view_course', course_id=course.id) }}" class="btn btn-sm btn-outline-primary">View Course</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center py-5">
+                    <p>No featured courses available at the moment. Check back soon!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5" data-aos="fade-up">Student Testimonials</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="mb-3 text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="card-text">"EduLearn has completely transformed my approach to learning. The interactive courses and supportive community have helped me achieve my educational goals."</p>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">JD</div>
+                            <div>
+                                <h6 class="mb-0">Jane Doe</h6>
+                                <small class="text-muted">Web Development Student</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="mb-3 text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="card-text">"As an instructor, I've found EduLearn to be the perfect platform to share my knowledge. The tools for creating engaging content are exceptional."</p>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">JS</div>
+                            <div>
+                                <h6 class="mb-0">John Smith</h6>
+                                <small class="text-muted">Data Science Instructor</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="mb-3 text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="card-text">"The progress tracking feature has been a game-changer for me. Being able to see my advancement motivates me to keep learning and improving."</p>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-info text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">AR</div>
+                            <div>
+                                <h6 class="mb-0">Alex Rodriguez</h6>
+                                <small class="text-muted">Business Management Student</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mb-4 mb-lg-0" data-aos="fade-right">
+                <h2>Ready to Start Your Learning Journey?</h2>
+                <p class="mb-0">Join thousands of students already learning on EduLearn Platform.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end" data-aos="fade-left">
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-light btn-lg">Go to Dashboard</a>
+                {% else %}
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg">Get Started</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

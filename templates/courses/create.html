@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Create New Course - EduLearn Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow" data-aos="fade-up">
+                <div class="card-body p-5">
+                    <h1 class="h2 mb-4 text-center">Create New Course</h1>
+                    
+                    <form method="POST" action="{{ url_for('create_course') }}">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-3">
+                            {{ form.title.label(class="form-label") }}
+                            {% if form.title.errors %}
+                                {{ form.title(class="form-control is-invalid") }}
+                                <div class="invalid-feedback">
+                                    {% for error in form.title.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.title(class="form-control", placeholder="Enter course title") }}
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.description.label(class="form-label") }}
+                            {% if form.description.errors %}
+                                {{ form.description(class="form-control rich-text-editor is-invalid", rows=6) }}
+                                <div class="invalid-feedback">
+                                    {% for error in form.description.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.description(class="form-control rich-text-editor", rows=6, placeholder="Describe your course content, objectives, and what students will learn") }}
+                            {% endif %}
+                            <div class="form-text">
+                                Provide a detailed description of your course. Include what students will learn, prerequisites, and the main topics covered.
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            {{ form.image_url.label(class="form-label") }}
+                            {% if form.image_url.errors %}
+                                {{ form.image_url(class="form-control is-invalid") }}
+                                <div class="invalid-feedback">
+                                    {% for error in form.image_url.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.image_url(class="form-control", placeholder="https://example.com/image.jpg") }}
+                            {% endif %}
+                            <div class="form-text">
+                                Add an image URL to make your course visually appealing. Recommended size: 1280×720px.
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            {{ form.submit(class="btn btn-primary btn-lg") }}
+                            <a href="{{ url_for('instructor_dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4" data-aos="fade-up" data-aos-delay="100">
+                <p class="text-muted">After creating your course, you'll be able to add modules and assignments.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
