@@ -85,11 +85,9 @@
                                 {% endif %}
                             </li>
                             
-                            {% if current_user.is_authenticated and (current_user.is_instructor() and course.instructor_id == current_user.id) or (current_user.is_student() and enrolled) %}
-                                <div class="module-content p-4 bg-light rounded mb-3" style="display: none;">
-                                    {{ module.content|safe }}
-                                </div>
-                            {% endif %}
+                            <div class="module-content p-4 bg-light rounded mb-3">
+                                {{ module.content|safe }}
+                            </div>
                         {% endfor %}
                     </ul>
                 {% else %}
@@ -223,25 +221,17 @@
 {% block extra_js %}
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // Toggle module content when clicking on module items
-        const moduleItems = document.querySelectorAll('.module-item');
-        moduleItems.forEach((item, index) => {
-            item.addEventListener('click', function(e) {
-                // Don't toggle if clicking on the complete button
-                if (e.target.classList.contains('module-complete-btn') || 
-                    e.target.closest('.module-complete-btn')) {
-                    return;
-                }
-                
-                const content = this.nextElementSibling;
-                if (content && content.classList.contains('module-content')) {
-                    if (content.style.display === 'none' || content.style.display === '') {
-                        content.style.display = 'block';
-                    } else {
-                        content.style.display = 'none';
-                    }
-                }
-            });
+        // Module items are now always visible by default
+        // Add styling to make modules stand out
+        const moduleContents = document.querySelectorAll('.module-content');
+        moduleContents.forEach((content) => {
+            content.classList.add('shadow-sm');
+        });
+        
+        // Video container enhance
+        const videoContainers = document.querySelectorAll('.video-container');
+        videoContainers.forEach(container => {
+            container.classList.add('shadow');
         });
     });
 </script>
