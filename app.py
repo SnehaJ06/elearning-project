@@ -43,6 +43,13 @@ with app.app_context():
     # Import models
     import models  # noqa: F401
     db.create_all()
+    
+    # Seed the database with initial data
+    try:
+        from seed_data import seed_database
+        seed_database()
+    except Exception as e:
+        app.logger.error(f"Error seeding database: {e}")
 
 # Import user loader
 from models import User

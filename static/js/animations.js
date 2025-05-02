@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Create staggered entrance for lists
     const animatedLists = document.querySelectorAll('.animated-list');
     animatedLists.forEach(list => {
-        const items = list.querySelectorAll('li, .list-item');
+        const items = list.querySelectorAll('li, .list-item, .col, .card');
         items.forEach((item, index) => {
             item.style.opacity = '0';
             item.style.transform = 'translateY(20px)';
@@ -156,6 +156,56 @@ document.addEventListener('DOMContentLoaded', function() {
                 item.style.transform = 'translateY(0)';
             }, 100 * (index + 1));
         });
+    });
+    
+    // YouTube video container enhancements
+    const videoContainers = document.querySelectorAll('.video-container');
+    videoContainers.forEach(container => {
+        // Add a overlay before video loads
+        const overlay = document.createElement('div');
+        overlay.classList.add('video-overlay');
+        overlay.style.position = 'absolute';
+        overlay.style.top = '0';
+        overlay.style.left = '0';
+        overlay.style.width = '100%';
+        overlay.style.height = '100%';
+        overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.2)';
+        overlay.style.display = 'flex';
+        overlay.style.alignItems = 'center';
+        overlay.style.justifyContent = 'center';
+        overlay.style.zIndex = '1';
+        overlay.style.transition = 'opacity 0.3s ease';
+        
+        const playIcon = document.createElement('div');
+        playIcon.innerHTML = '<i class="fas fa-play-circle fa-4x" style="color: white; opacity: 0.8;"></i>';
+        overlay.appendChild(playIcon);
+        
+        // Add hover effect
+        container.addEventListener('mouseenter', () => {
+            overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.4)';
+            playIcon.style.transform = 'scale(1.1)';
+            playIcon.style.transition = 'transform 0.3s ease';
+        });
+        
+        container.addEventListener('mouseleave', () => {
+            overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.2)';
+            playIcon.style.transform = 'scale(1)';
+        });
+        
+        // Handle iframe loading
+        const iframe = container.querySelector('iframe');
+        if (iframe) {
+            // When iframe loads, remove overlay
+            iframe.addEventListener('load', () => {
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.remove();
+                }, 300);
+            });
+            
+            // Add overlay before iframe loads
+            container.insertBefore(overlay, iframe);
+        }
     });
 
     // Add animation to notifications
