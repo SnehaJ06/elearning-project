@@ -104,7 +104,7 @@ class EnrollmentLog(db.Model):
     timestamp = db.Column(db.DateTime, default=datetime.utcnow)
     
     # Relationship
-    enrollment = db.relationship('Enrollment', backref='logs')
+    enrollment = db.relationship('Enrollment', backref='logs', foreign_keys=[enrollment_id])
 
 class Assignment(db.Model):
     id = db.Column(db.Integer, primary_key=True)

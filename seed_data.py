@@ -8,9 +8,9 @@ def seed_database():
     print("Starting database seeding...")
     
     with app.app_context():
-        # Check if there's already data in the database
-        if User.query.count() > 0:
-            print("Database already has data. Skipping seed.")
+        # Check if we need to seed data (based on courses, not just users)
+        if Course.query.count() >= 5:
+            print("Database already has course data. Skipping seed.")
             return
         
         # Create instructor users

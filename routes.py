@@ -224,6 +224,7 @@ def enroll_course(course_id):
     else:
         enrollment = Enrollment(student_id=current_user.id, course_id=course.id)
         db.session.add(enrollment)
+        db.session.commit()  # Commit to get the enrollment ID
         
         # Add enrollment log
         enrollment_log = EnrollmentLog(
