@@ -129,7 +129,7 @@ def courses():
     courses = Course.query.order_by(Course.created_at.desc()).paginate(
         page=page, per_page=9, error_out=False)
     
-    return render_template('courses/view.html', courses=courses)
+    return render_template('courses/index.html', courses=courses)
 
 @app.route('/courses/create', methods=['GET', 'POST'])
 @login_required
