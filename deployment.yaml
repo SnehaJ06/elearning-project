@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: elearning-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: elearning
+  template:
+    metadata:
+      labels:
+        app: elearning
+    spec:
+      containers:
+      - name: elearning
+        image: elearning-app
+        ports:
+        - containerPort: 5000
