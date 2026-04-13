@@ -1,10 +1,8 @@
 import os
 import logging
 from dotenv import load_dotenv
-
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy.orm import DeclarativeBase
 from werkzeug.middleware.proxy_fix import ProxyFix
 from flask_login import LoginManager
 
@@ -14,16 +12,13 @@ load_dotenv()
 # Set up logging
 logging.basicConfig(level=logging.DEBUG)
 
-# Set up database
-class Base(DeclarativeBase):
-    pass
-
-db = SQLAlchemy(model_class=Base)
-
 # Create the app
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", "dev-secret-key")
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)  # needed for url_for to generate with https
+
+# Initialize SQLAlchemy without a custom base class
+db = SQLAlchemy()
 
 # Configure the database - Support both PostgreSQL and MySQL
 database_url = os.environ.get("DATABASE_URL")
@@ -40,7 +35,7 @@ app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
 }
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-# Initialize database
+# Initialize database with the app
 db.init_app(app)
 
 # Initialize login manager
